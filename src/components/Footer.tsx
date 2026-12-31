@@ -33,8 +33,8 @@ export function Footer() {
             <h2 className="text-lg">Contact</h2>
             <address className="mt-4 not-italic text-ivory/80">
               {site.address.map((l) => <span key={l} className="block py-0.5">{l}</span>)}
-              <a href={site.phoneHref} className={`${link} block`}>{site.phone}</a>
-              <a href={`mailto:${site.email}`} className={`${link} block`}>{site.email}</a>
+              <div><a href={site.phoneHref} className={link}>{site.phone}</a></div>
+              <div><a href={`mailto:${site.email}`} className={link}>{site.email}</a></div>
             </address>
           </div>
         </div>
