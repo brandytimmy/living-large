@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Gilda_Display, Hanken_Grotesk } from "next/font/google";
+import Script from "next/script";
 import { SmoothMotion } from "@/components/SmoothMotion";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -31,6 +32,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <main id="main" tabIndex={-1} className="outline-none">{children}</main>
           <Footer />
         </SmoothMotion>
+        {/* Vercel Web Analytics. The script only exists on Vercel, so it is skipped elsewhere. */}
+        {process.env.VERCEL && <Script src="/_vercel/insights/script.js" />}
       </body>
     </html>
   );
